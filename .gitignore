@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.env
+
+# The OpAQ CSV (45 MB) is downloaded from OSF, not committed.
+data/raw/*.csv
+
+# Raw API responses can be large; keep them out of git by default.
+results/raw/*.jsonl
+results/raw/*.csv
+!results/raw/.gitkeep

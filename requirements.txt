@@ -1,0 +1,9 @@
+pandas>=2.1
+numpy>=1.26
+scipy>=1.11
+matplotlib>=3.8
+seaborn>=0.13
+python-dotenv>=1.0
+PyYAML>=6.0
+litellm>=1.40
+pytest>=8.0

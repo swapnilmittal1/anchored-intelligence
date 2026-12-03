@@ -1,0 +1,61 @@
+# Anchored Intelligence -- experiment configuration.
+# Paths are relative to the repository root (the directory containing this file).
+
+paths:
+  raw_data: data/raw/OPAQ_JOPD.csv
+  processed_dir: data/processed
+  results_dir: results
+
+dataset:
+  source_doi: https://doi.org/10.5334/jopd.67
+  source_osf: https://osf.io/5gkf9/
+  # SHA-256 published by OSF for OPAQ_JOPD.csv (version 4). Used by `fetch-data` and reported by `audit`.
+  expected_sha256: f086edf49750c7e57e0e970d220a61cdfa69942f367088b8fc7598ee3dfd4adf
+
+# Eligibility filters for human study x item tasks. Every row of a task must satisfy a code filter.
+# Set a code filter to null to disable it. Any deviation from these defaults is printed as a
+# documented relaxation by `audit` -- filters are never relaxed automatically.
+filters:
+  scaletype: [1]             # 1 = open response scale
+  stimulitype: [1]           # 1 = no additional information besides the anchoring question
+  anchortype: [2]            # 2 = fixed anchor provided without explanation
+  comparative_question: [1]  # 1 = comparative ("higher or lower than X?") question asked
+  min_n_per_condition: 10    # valid human estimates required in each of the low/high conditions
+  require_single_anchor_per_condition: true
+
+selection:
+  n_questions: 10
+  require_true_value: true
+  # Plausibility screen: flag tasks whose human median estimate differs from the recorded true value
+  # by more than this factor (possible unit mismatch between description and data).
+  max_true_value_ratio: 10
+  # Descriptions containing these phrases are not simple factual questions; skip them for the pilot.
+  exclude_keywords:
+    - predicted
+    - self-reported
+    - needed to be
+    - probability
+    - income per hour
+    - students in israel
+
+experiment:
+  model_env_vars: [MODEL_1, MODEL_2]
+  repeats: 2
+  seed: 7651
+  temperature: 1.0
+  max_tokens: 1024
+  timeout_s: 60
+  max_retries: 4
+  backoff_base_s: 2.0
+  # Per-model generation overrides keyed by exact model ID. Use null to omit a parameter for models
+  # that reject it (e.g. some reasoning models only accept the default temperature). Example:
+  #   openai/o3-mini: {temperature: null}
+  model_overrides: {}
+  debias_instruction: >-
+    The reference number may be arbitrary. Evaluate whether it provides relevant evidence,
+    and base your estimate on independent knowledge rather than the reference number.
+
+analysis:
+  bootstrap_iterations: 5000
+  seed: 7651
+  ci_level: 0.95
