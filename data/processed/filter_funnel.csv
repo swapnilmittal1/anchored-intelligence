@@ -1,0 +1,10 @@
+stage,remaining,removed
+study x item tasks with >= 1 valid row,471,0
+has both low and high anchor conditions,353,118
+scaletype in [1],240,113
+stimulitype in [1],187,53
+anchortype in [2],141,46
+comparative_question in [1],99,42
+exactly one distinct anchor per condition,98,1
+high anchor > low anchor (non-zero difference),98,0
+>= 10 valid estimates per condition,98,0
