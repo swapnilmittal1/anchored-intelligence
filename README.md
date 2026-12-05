@@ -1,13 +1,9 @@
 # Anchored Intelligence: Comparing Anchoring Bias in Humans and Modern Large Language Models
 
-Preliminary research project for Georgia Tech **CS 7651 Human and Machine Learning**.
+This code loads the Open Anchoring Quest CSV and checks that the columns and numbers are usable. It drops rows that are missing a low or high anchor, or that do not have a numeric estimate. It groups what remains by study and question. A task is kept only when it has one low anchor, one high anchor, an open numeric answer, no extra stimulus, a fixed unexplained anchor, a comparative question, at least 10 estimates on each side, and a real gap between the anchors. For every kept task it computes an anchoring index: the median estimate under the high anchor minus the median estimate under the low anchor, divided by the high anchor minus the low anchor. It saves those results and a human-only chart. It then picks 10 of those questions, writes a prompt from each dataset description with an `{anchor}` slot, and will not call a model until those prompts are marked approved. After approval it sends each prompt to two models through LiteLLM, once with the low anchor and once with the high anchor, two times each, and again with a debiasing sentence added in front. Every call is a new request. It stores the raw reply and keeps a number only when the reply contains exactly one. It computes the same index for each model and question, compares it with the human index, and writes the comparison tables, charts, and a markdown summary. A dry run sends no API calls, and the code does not invent human responses.
 
 **Research question:** *Do newer LLMs exhibit anchoring bias in the same way humans do?*
-Secondary (optional): does an explicit debiasing instruction reduce LLM anchoring?
-
-The project compares real, published human anchoring data from the **Open Anchoring Quest (OpAQ)**
-(Röseler et al., 2022) with responses from two configurable LLMs, using the same anchoring index for both.
-It is a small, exploratory pilot designed to produce reliable, presentation-ready outputs, not a definitive test.
+Secondary question: does an explicit debiasing instruction reduce LLM anchoring?
 
 ## What the pipeline does
 
