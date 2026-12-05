@@ -157,9 +157,11 @@ def build_summary(
     L += [
         f"- Models (exact LiteLLM IDs from `.env`): {models_txt}.",
         f"- Anchor conditions: low vs. high anchor (the human study's actual anchors); identical prompt otherwise.",
-        f"- Prompt conditions: `baseline`; optional `debias` prepends: “{experiment_cfg.get('debias_instruction', '').strip()}”",
-        f"- Repetitions per anchor condition: {experiment_cfg.get('repeats', 2)} (default); temperature "
-        f"{experiment_cfg.get('temperature')}; max_tokens {experiment_cfg.get('max_tokens')}; seed "
+        f"- Prompt conditions run: {('baseline and debias' if not debias.empty else 'baseline only')}. "
+        f"The optional debias prompt prepends: “{experiment_cfg.get('debias_instruction', '').strip()}”",
+        f"- Repetitions per anchor condition: {experiment_cfg.get('repeats', 2)}; temperature "
+        f"{experiment_cfg.get('temperature')}; default max_tokens {experiment_cfg.get('max_tokens')}; "
+        f"per-model overrides {experiment_cfg.get('model_overrides') or 'none'}; seed "
         f"{experiment_cfg.get('seed')} for trial order.",
         "- Each trial is a fresh single-message request with no conversation history and no system prompt.",
         "",

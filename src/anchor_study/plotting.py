@@ -192,7 +192,10 @@ def plot_question_comparison(per_q: pd.DataFrame, path: Path, condition: str = "
     n_off = 0
     for k, (label, vals, color) in enumerate(series):
         yy = y - 0.4 + h / 2 + k * h
-        ax.barh(yy, np.clip(vals, clo, chi), height=h, color=color, label=label)
+        drawn = np.clip(vals, clo, chi)
+        ax.barh(yy, drawn, height=h, color=color, label=label)
+        finite = np.isfinite(vals)
+        ax.plot(np.clip(vals[finite], clo, chi), yy[finite], "|", color=color, ms=14, mew=1.5)
         for yi, v in zip(yy, vals):
             if np.isnan(v):
                 ax.text(0.02, yi, "no valid AI", va="center", fontsize=9, color="#888")

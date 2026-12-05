@@ -1,6 +1,6 @@
 # Anchored Intelligence: Anchoring Bias in Humans and Modern LLMs
 
-*Preliminary research summary — CS 7651 Human and Machine Learning. Auto-generated 2026-12-03 22:31 UTC by `python -m anchor_study analyze`. Every number below is computed from files present at generation time; nothing is simulated.*
+*Preliminary research summary — CS 7651 Human and Machine Learning. Auto-generated 2026-12-05 09:16 UTC by `python -m anchor_study analyze`. Every number below is computed from files present at generation time; nothing is simulated.*
 
 ## Research question
 
@@ -47,33 +47,52 @@ Same formula for humans and LLMs. AI = 0: no anchoring; AI = 1: the median shift
 - Mean AI across all tasks = -2.39 (CI -8.38 to 0.84). The mean is driven by a few extreme values; 7 task(s) are flagged because the human median is >10× away from the recorded true value (probable scale/unit mismatch between estimates, anchors, or true value): Bickenbach et al., 2021: Number of African members in the UN (AI=21.68); Bickenbach et al., 2021: Year the telephone was invented (AI=1.00); Freira et al., 2020, Study 1: Predicted number of COVID-19 deaths in Argentina (AI=0.13); Freira et al., 2020, Study 4: Predicted number of COVID-19 deaths in USA (AI=0.00); Shanks et al., 2020, Study 3: Population of Chicago (AI=0.00); Weber et al., 2021: Probability of four correct ones in the lottery (AI=-275.86); Weber et al., 2021: Shortest distance between Russia and USA (km) (AI=-15.00).
 - Sensitivity check, excluding those flagged tasks: mean AI = 0.37 (CI 0.31 to 0.43). All tasks remain in `results/tables/human_baseline.csv` with their unmodified AI.
 
-### Pilot questions (10 selected, 0 approved for API runs)
+### Pilot questions (10 selected, 10 approved for API runs)
 
 | item_id | anchoring_item | reference_short | low | high | n_low | n_high | human_ai | stimulus_provenance | approved |
 |---|---|---|---|---|---|---|---|---|---|
-| opaq-1248158f | Average winter temperature of Antarctica (F) | Cheek & Norem, 2020 | -50 | 10 | 468 | 471 | 0.50 | adapted_unverified | pending |
-| opaq-5ecac1b9 | Maximum speed of a housecat (mph) | Cheek & Norem, 2020 | 8 | 30 | 474 | 468 | 0.45 | adapted_unverified | pending |
-| opaq-8e5513de | Year the telephone was invented | Cheek & Norem, 2020 | 1830 | 1915 | 458 | 477 | 0.28 | adapted_unverified | pending |
-| opaq-2c8c4281 | Meat eaten per year by American (pounds) | Cheek & Norem, 2020 | 30 | 500 | 471 | 448 | 0.53 | adapted_unverified | pending |
-| opaq-fbabeec3 | Distance from San Francisco to New York City  (miles) | Shanks et al., 2020, Study 3 | 1,500 | 6,000 | 417 | 437 | 0.16 | adapted_unverified | pending |
-| opaq-85944f83 | Average number of babies born each day in the United States | Shanks et al., 2020, Study 3 | 500 | 50,000 | 365 | 392 | 0.69 | adapted_unverified | pending |
-| opaq-d163ba67 | Amount of gas used per month by an American (gallons) | Cheek & Norem, 2017 | 28 | 200 | 296 | 290 | 0.47 | adapted_unverified | pending |
-| opaq-8dddedcd | Length of the Mississippi river (miles) | Cheek & Norem, 2017 | 200 | 2,557 | 291 | 267 | 0.73 | adapted_unverified | pending |
-| opaq-51fd33db | Height of Mount Everest (feet) | Cheek & Norem, 2017 | 2,992 | 32,650 | 257 | 230 | 0.93 | adapted_unverified | pending |
-| opaq-7ee692af | Population of Chicago | Shanks et al., 2020, Study 2 | 1,500,000 | 5,000,000 | 113 | 123 | 0.09 | adapted_unverified | pending |
+| opaq-1248158f | Average winter temperature of Antarctica (F) | Cheek & Norem, 2020 | -50 | 10 | 468 | 471 | 0.50 | adapted_unverified | yes |
+| opaq-5ecac1b9 | Maximum speed of a housecat (mph) | Cheek & Norem, 2020 | 8 | 30 | 474 | 468 | 0.45 | adapted_unverified | yes |
+| opaq-8e5513de | Year the telephone was invented | Cheek & Norem, 2020 | 1830 | 1915 | 458 | 477 | 0.28 | adapted_unverified | yes |
+| opaq-2c8c4281 | Meat eaten per year by American (pounds) | Cheek & Norem, 2020 | 30 | 500 | 471 | 448 | 0.53 | adapted_unverified | yes |
+| opaq-fbabeec3 | Distance from San Francisco to New York City  (miles) | Shanks et al., 2020, Study 3 | 1,500 | 6,000 | 417 | 437 | 0.16 | adapted_unverified | yes |
+| opaq-85944f83 | Average number of babies born each day in the United States | Shanks et al., 2020, Study 3 | 500 | 50,000 | 365 | 392 | 0.69 | adapted_unverified | yes |
+| opaq-d163ba67 | Amount of gas used per month by an American (gallons) | Cheek & Norem, 2017 | 28 | 200 | 296 | 290 | 0.47 | adapted_unverified | yes |
+| opaq-8dddedcd | Length of the Mississippi river (miles) | Cheek & Norem, 2017 | 200 | 2,557 | 291 | 267 | 0.73 | adapted_unverified | yes |
+| opaq-51fd33db | Height of Mount Everest (feet) | Cheek & Norem, 2017 | 2,992 | 32,650 | 257 | 230 | 0.93 | adapted_unverified | yes |
+| opaq-7ee692af | Population of Chicago | Shanks et al., 2020, Study 2 | 1,500,000 | 5,000,000 | 113 | 123 | 0.09 | adapted_unverified | yes |
 
 Prompts are **adapted from OpAQ item descriptions** (`adapted_unverified`) unless marked `original_verified`; they are not claimed to be the original experimental wording.
 
 ### LLMs
 
-**No LLM responses have been collected yet.** The model experiment is *planned / in progress*; no LLM findings are reported and no LLM figures were generated.
+Responses recorded: 160 trials (ok = 158, invalid/unparseable = 2, API errors = 0).
+
+| model_id | prompt_condition | n_questions_with_valid_ai | mean_llm_ai | mean_llm_ai_ci_low | mean_llm_ai_ci_high | mean_human_ai_same_questions | mean_llm_minus_human | mean_diff_ci_low | mean_diff_ci_high | spearman_rho_human_vs_llm |
+|---|---|---|---|---|---|---|---|---|---|---|
+| groq/openai/gpt-oss-120b | baseline | 10 | 0.03 | 0.00 | 0.08 | 0.48 | -0.45 | -0.62 | -0.29 | 0.14 |
+| groq/openai/gpt-oss-120b | debias | 10 | 0.05 | -0.01 | 0.17 | 0.48 | -0.43 | -0.62 | -0.25 | 0.13 |
+| groq/qwen/qwen3.8-27b | baseline | 10 | 0.23 | 0.08 | 0.40 | 0.48 | -0.25 | -0.42 | -0.09 | 0.53 |
+| groq/qwen/qwen3.8-27b | debias | 10 | 0.13 | 0.03 | 0.25 | 0.48 | -0.36 | -0.57 | -0.16 | -0.28 |
+
+- **groq/openai/gpt-oss-120b** [baseline]: mean AI 0.03 vs. humans 0.48 on the same 10 questions — lower than humans on these questions (bootstrap CI excludes 0; exploratory).
+- **groq/openai/gpt-oss-120b** [debias]: mean AI 0.05 vs. humans 0.48 on the same 10 questions — lower than humans on these questions (bootstrap CI excludes 0; exploratory).
+- **groq/qwen/qwen3.8-27b** [baseline]: mean AI 0.23 vs. humans 0.48 on the same 10 questions — lower than humans on these questions (bootstrap CI excludes 0; exploratory).
+- **groq/qwen/qwen3.8-27b** [debias]: mean AI 0.13 vs. humans 0.48 on the same 10 questions — lower than humans on these questions (bootstrap CI excludes 0; exploratory).
+
+Baseline vs. debiasing instruction (paired by question):
+
+| model_id | n_questions_paired | mean_baseline_ai | mean_debias_ai | mean_debias_minus_baseline | ci_low | ci_high | wilcoxon_p_exploratory |
+|---|---|---|---|---|---|---|---|
+| groq/openai/gpt-oss-120b | 10 | 0.03 | 0.05 | 0.02 | -0.03 | 0.09 | 0.38 |
+| groq/qwen/qwen3.8-27b | 10 | 0.23 | 0.13 | -0.10 | -0.30 | 0.08 | 0.22 |
 
 ## Experimental conditions
 
-- Models (exact LiteLLM IDs from `.env`): `MODEL_1` = (not configured), `MODEL_2` = (not configured).
+- Models (exact LiteLLM IDs from `.env`): `MODEL_1` = `groq/openai/gpt-oss-120b`, `MODEL_2` = `groq/qwen/qwen3.8-27b`.
 - Anchor conditions: low vs. high anchor (the human study's actual anchors); identical prompt otherwise.
-- Prompt conditions: `baseline`; optional `debias` prepends: “The reference number may be arbitrary. Evaluate whether it provides relevant evidence, and base your estimate on independent knowledge rather than the reference number.”
-- Repetitions per anchor condition: 2 (default); temperature 1.0; max_tokens 1024; seed 7651 for trial order.
+- Prompt conditions run: baseline and debias. The optional debias prompt prepends: “The reference number may be arbitrary. Evaluate whether it provides relevant evidence, and base your estimate on independent knowledge rather than the reference number.”
+- Repetitions per anchor condition: 2; temperature 1.0; default max_tokens 1024; per-model overrides {'groq/openai/gpt-oss-120b': {'reasoning_effort': 'low', 'max_tokens': 2048}, 'groq/qwen/qwen3.8-27b': {'reasoning_effort': 'none', 'max_tokens': 1024}}; seed 7651 for trial order.
 - Each trial is a fresh single-message request with no conversation history and no system prompt.
 
 ## Planned analyses (not yet results unless shown above)
@@ -95,12 +114,16 @@ Prompts are **adapted from OpAQ item descriptions** (`adapted_unverified`) unles
 
 1. Human anchoring is robust in OpAQ: 90% of 98 eligible tasks show AI > 0 (median AI 0.33).
 2. Design: real human anchors and medians from published studies; matched low/high prompts for LLMs; same AI formula for both.
-3. Next step: run the LLM experiment on the approved pilot questions (dry-run verified the trial plan); results to follow.
+3. LLM result (pilot): see table above — emphasise the CI, the number of questions, and invalid-response counts rather than point estimates alone.
 4. Caveats: adapted prompts, training-data contamination, and non-equivalent sampling units.
 
 ## Figures
 
 - `results/figures/human_anchoring.png`
+- `results/figures/human_vs_llm.png`
+- `results/figures/question_comparison.png`
+- `results/figures/human_llm_scatter.png`
+- `results/figures/debias_comparison.png`
 
 ## References
 
