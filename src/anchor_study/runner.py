@@ -34,6 +34,7 @@ PROVIDER_KEYS: dict[str, list[str]] = {
     "openai": ["OPENAI_API_KEY"],
     "anthropic": ["ANTHROPIC_API_KEY"],
     "gemini": ["GEMINI_API_KEY"],
+    "groq": ["GROQ_API_KEY"],
 }
 TRANSIENT_ERRORS = {
     "RateLimitError", "Timeout", "APITimeoutError", "APIConnectionError",

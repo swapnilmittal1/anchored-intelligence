@@ -52,12 +52,18 @@ cp .env.example .env
 
 Edit `.env`:
 
-- `MODEL_1`, `MODEL_2`: exact [LiteLLM model IDs](https://docs.litellm.ai/docs/providers), e.g.
-  `openai/<model-version>`, `anthropic/<model-version>`, `gemini/<model-version>`. Use pinned, dated versions
-  when the provider offers them, because these strings are what the report records. Models are never substituted:
-  if a variable is empty the run refuses to start.
-- `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`: only the keys for the providers you actually selected
-  are required.
+- `MODEL_1`, `MODEL_2`: exact [LiteLLM model IDs](https://docs.litellm.ai/docs/providers). The checked-in
+  example is a free pair that fits this pilot: `groq/openai/gpt-oss-120b` and `gemini/gemini-4-hydrogen`.
+  Models are never substituted: if a variable is empty the run refuses to start.
+- `GROQ_API_KEY`, `GEMINI_API_KEY`, `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`: only the keys for the providers you
+  actually selected are required.
+
+Free keys, no card: [Groq console](https://console.groq.com/) and [Google AI Studio](https://aistudio.google.com/apikey).
+Groq's free plan (its rate-limit page, December 2026) allows `openai/gpt-oss-120b` 30 requests/minute and 1,000/day.
+Gemini 4 Hydrogen is marked free on Google's pricing page; the daily cap is shown per project in AI Studio and has
+been much tighter on newer models (around 20 requests/day in some reports). A baseline run is 40 calls per model, so
+if Gemini stops you with a daily-limit error, switch `MODEL_2` to `gemini/gemini-3.5-flash-lite` or
+`groq/qwen/qwen3.8-27b` and run the same command again. Finished trials are kept.
 
 ## Workflow
 

@@ -48,9 +48,15 @@ experiment:
   max_retries: 4
   backoff_base_s: 2.0
   # Per-model generation overrides keyed by exact model ID. Use null to omit a parameter for models
-  # that reject it (e.g. some reasoning models only accept the default temperature). Example:
-  #   openai/o3-mini: {temperature: null}
-  model_overrides: {}
+  # that reject it. These two keep the recommended free models inside their free token caps:
+  # gpt-oss reasons by default, and a long chain of thought both burns Groq's 8,000 tokens/minute
+  # and puts extra numbers in the answer. "low" is the smallest effort that model accepts.
+  model_overrides:
+    groq/openai/gpt-oss-120b:
+      reasoning_effort: low
+      max_tokens: 2048
+    gemini/gemini-4-hydrogen:
+      max_tokens: 2048
   debias_instruction: >-
     The reference number may be arbitrary. Evaluate whether it provides relevant evidence,
     and base your estimate on independent knowledge rather than the reference number.
