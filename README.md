@@ -53,17 +53,16 @@ cp .env.example .env
 Edit `.env`:
 
 - `MODEL_1`, `MODEL_2`: exact [LiteLLM model IDs](https://docs.litellm.ai/docs/providers). The checked-in
-  example is a free pair that fits this pilot: `groq/openai/gpt-oss-120b` and `gemini/gemini-4-hydrogen`.
-  Models are never substituted: if a variable is empty the run refuses to start.
+  pair is `groq/openai/gpt-oss-120b` and `groq/qwen/qwen3.8-27b`: two current models, one free Groq key, and a
+  separate 1,000-request daily cap for each model. A baseline run uses 40 calls per model, so it finishes in one
+  shot. Models are never substituted: if a variable is empty the run refuses to start.
 - `GROQ_API_KEY`, `GEMINI_API_KEY`, `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`: only the keys for the providers you
-  actually selected are required.
+  actually selected are required. For the default pair, only `GROQ_API_KEY` is needed
+  ([create one here](https://console.groq.com/keys); no card).
 
-Free keys, no card: [Groq console](https://console.groq.com/) and [Google AI Studio](https://aistudio.google.com/apikey).
-Groq's free plan (its rate-limit page, December 2026) allows `openai/gpt-oss-120b` 30 requests/minute and 1,000/day.
-Gemini 4 Hydrogen is marked free on Google's pricing page; the daily cap is shown per project in AI Studio and has
-been much tighter on newer models (around 20 requests/day in some reports). A baseline run is 40 calls per model, so
-if Gemini stops you with a daily-limit error, switch `MODEL_2` to `gemini/gemini-3.5-flash-lite` or
-`groq/qwen/qwen3.8-27b` and run the same command again. Finished trials are kept.
+Calls are spaced 8 seconds apart so they stay under Groq's free 8,000 tokens/minute cap. A baseline run is about
+15 minutes. Rate limits are retried automatically. Gemini's free daily cap is too small for this pilot, which is
+why it is not the default.
 
 ## Workflow
 

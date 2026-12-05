@@ -269,7 +269,7 @@ def call_with_retries(
             kind = _classify(exc)
             msg = f"{type(exc).__name__}: {exc}"[:2000]
             if kind == "transient" and attempts <= max_retries:
-                delay = backoff_base_s * (2 ** (attempts - 1))
+                delay = min(backoff_base_s * (2 ** (attempts - 1)), 60.0)
                 logger.warning("Transient error for %s (attempt %d): %s; retrying in %.1fs",
                                model_id, attempts, type(exc).__name__, delay)
                 sleep_fn(delay)
@@ -415,6 +415,9 @@ def execute(
                     f"Non-retryable API error for {t.model_id}: {result.get('error')}. The failed trial was "
                     "recorded; fix the configuration and re-run (completed trials will not be repeated)."
                 )
+            interval = float(exp.get("min_interval_s") or 0)
+            if interval > 0 and n < len(plan.to_run):
+                sleep_fn(interval)
     export_csv(cfg)
     return counts
 

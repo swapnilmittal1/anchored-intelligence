@@ -44,19 +44,22 @@ experiment:
   seed: 7651
   temperature: 1.0
   max_tokens: 1024
-  timeout_s: 60
-  max_retries: 4
-  backoff_base_s: 2.0
+  timeout_s: 90
+  max_retries: 8
+  backoff_base_s: 15.0
+  # Pause between calls so a free Groq key (8,000 tokens/minute) can finish the run in one shot.
+  # 80 baseline calls at this pace take about 15 minutes. Set to 0 for a paid key with a higher cap.
+  min_interval_s: 8
   # Per-model generation overrides keyed by exact model ID. Use null to omit a parameter for models
-  # that reject it. These two keep the recommended free models inside their free token caps:
-  # gpt-oss reasons by default, and a long chain of thought both burns Groq's 8,000 tokens/minute
-  # and puts extra numbers in the answer. "low" is the smallest effort that model accepts.
+  # that reject it. Short reasoning keeps the answer a single number and stays inside the free token cap.
+  # gpt-oss does not accept "none"; "low" is its smallest effort. Qwen 3.8 does accept "none".
   model_overrides:
     groq/openai/gpt-oss-120b:
       reasoning_effort: low
       max_tokens: 2048
-    gemini/gemini-4-hydrogen:
-      max_tokens: 2048
+    groq/qwen/qwen3.8-27b:
+      reasoning_effort: none
+      max_tokens: 1024
   debias_instruction: >-
     The reference number may be arbitrary. Evaluate whether it provides relevant evidence,
     and base your estimate on independent knowledge rather than the reference number.
